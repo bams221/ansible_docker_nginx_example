@@ -1,0 +1,26 @@
+name: ansible-demo-runner
+
+networks:
+  ansible_net:
+    name: ansible_demo_net1
+    external: true
+
+services:
+  ansible-runner:
+    build: ./ansible-runner
+    container_name: ansible_runner
+    networks:
+      - ansible_net
+    volumes:
+      - ./ssh-keys:/workspace/ssh-keys:rw
+      - ./inventory:/workspace/inventory:ro
+      - ./playbooks:/workspace/playbooks:ro
+    command:
+      - sh
+      - -c
+      - >
+        chmod 600 /workspace/ssh-keys/id_demo 2>/dev/null || true &&
+        ansible-playbook /workspace/playbooks/nginx-deploy.yml
+        --inventory /workspace/inventory/docker-hosts.ini
+        -v --diff
+    restart: "no"

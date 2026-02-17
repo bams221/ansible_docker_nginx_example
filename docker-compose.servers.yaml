@@ -1,0 +1,61 @@
+name: ansible-demo-servers
+
+networks:
+  ansible_net:
+    name: ansible_demo_net1
+    external: true
+
+services:
+  web1:
+    build: ./demo-server
+    container_name: web1
+    hostname: web1
+    networks:
+      - ansible_net
+    environment:
+      AUTHORIZED_KEY: ${AUTHORIZED_KEY}
+    ports:
+      - "8081:8080"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "22"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+      start_period: 10s
+    restart: unless-stopped
+
+  web2:
+    build: ./demo-server
+    container_name: web2
+    hostname: web2
+    networks:
+      - ansible_net
+    environment:
+      AUTHORIZED_KEY: ${AUTHORIZED_KEY}
+    ports:
+      - "8082:8080"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "22"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+      start_period: 10s
+    restart: unless-stopped
+
+  web3:
+    build: ./demo-server
+    container_name: web3
+    hostname: web3
+    networks:
+      - ansible_net
+    environment:
+      AUTHORIZED_KEY: ${AUTHORIZED_KEY}
+    ports:
+      - "8083:8080"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "22"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+      start_period: 10s
+    restart: unless-stopped
