@@ -47,6 +47,14 @@ docker compose -f docker-compose.servers.yml up -d --wait
 > ⏳ Дождитесь статуса `healthy` (обычно 10-15 секунд). Проверить:  
 > `docker compose -f docker-compose.servers.yml ps`
 
+Чтобы подключиться к серверам по ssh можно выполнить следующую команду:
+
+```bash
+sudo ssh -i ./ssh-keys/id_demo -p 8021 ansible@localhost
+```
+
+> Порты ssh для серверов: 8021, 8022, 8023
+
 ### 3️⃣ Настройка через Ansible
 
 ```bash

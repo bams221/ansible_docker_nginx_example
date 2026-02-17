@@ -16,6 +16,7 @@ services:
       AUTHORIZED_KEY: ${AUTHORIZED_KEY}
     ports:
       - "8081:8080"
+      - "8022:22"
     healthcheck:
       test: ["CMD", "nc", "-z", "localhost", "22"]
       interval: 3s
@@ -34,6 +35,7 @@ services:
       AUTHORIZED_KEY: ${AUTHORIZED_KEY}
     ports:
       - "8082:8080"
+      - "8024:22"
     healthcheck:
       test: ["CMD", "nc", "-z", "localhost", "22"]
       interval: 3s
@@ -52,6 +54,7 @@ services:
       AUTHORIZED_KEY: ${AUTHORIZED_KEY}
     ports:
       - "8083:8080"
+      - "8023:22"
     healthcheck:
       test: ["CMD", "nc", "-z", "localhost", "22"]
       interval: 3s
