@@ -4,7 +4,7 @@
   become: yes
   vars:
     nginx_port: 8080
-    app_message: "✅ Ansible + Docker Demo | Хост: {{ inventory_hostname }} | Дата: {{ lookup('pipe', 'date +%Y-%m-%d') }}"
+    app_message: "Ansible + Docker Demo. Host: {{ inventory_hostname }} | Date: {{ lookup('pipe', 'date +%Y-%m-%d') }}"
 
   tasks:
     - name: 📦 Установка Nginx
@@ -29,8 +29,8 @@
           <body>
             <div class="container">
               <h1>{{ app_message }}</h1>
-              <p>Управляется через Ansible из Docker-контейнера</p>
-              <p>Версия Ansible: {{ ansible_version.full }}</p>
+              <p>Nginx is up with Ansible from Docker container</p>
+              <p>Ansible: {{ ansible_version.full }}</p>
             </div>
           </body>
           </html>
@@ -39,23 +39,20 @@
         group: www-data
         mode: '0644'
 
-    - name: 🔄 Настройка порта Nginx
+    - name: 🔄 Замена порта IPv4 в конфиге Nginx
       lineinfile:
         path: /etc/nginx/sites-available/default
-        regexp: '^(\s*)listen '
+        regexp: '^(\s*)listen 80 default_server;'
         line: '\1listen {{ nginx_port }} default_server;'
-      notify: Перезапуск Nginx
+        backrefs: yes  # КРИТИЧНО: без этого \1 интерпретируется как текст
 
-    - name: 🌍 Открытие порта в ufw (если активен)
-      community.general.ufw:
-        rule: allow
-        port: "{{ nginx_port }}"
-        proto: tcp
-      ignore_errors: yes
+    - name: ▶️ Запуск Nginx
+      command: nginx
+      args:
+        creates: /var/run/nginx.pid
+      changed_when: true
 
   handlers:
     - name: Перезапуск Nginx
-      systemd:
-        name: nginx 
-        state: restarted
-        daemon_reload: yes
+      command: nginx -s reload
+      listen: "Перезапуск Nginx"
